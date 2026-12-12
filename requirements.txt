@@ -1,0 +1,14 @@
+# core (CPU-only parts + tests)
+numpy
+opencv-python
+pandas
+matplotlib
+pyyaml
+tqdm
+pytest
+# GPU inference
+torch
+torchvision
+ultralytics
+# Depth Anything 3: install from source
+#   git clone https://github.com/ByteDance-Seed/Depth-Anything-3 && pip install -e Depth-Anything-3

@@ -1,0 +1,28 @@
+data:
+  kitti_root: data/depth_selection/val_selection_cropped   # image/, groundtruth_depth/, intrinsics/
+  max_images: 400            # proposal: ~300-500
+  dev_frac: 0.3              # fraction of frames (by whole drives) used for development
+  seed: 0
+
+depth:
+  model_id: depth-anything/DA3METRIC-LARGE
+  process_res: 504
+  max_depth: 80.0            # KITTI convention
+
+detector:
+  weights: yolo11x.pt        # any ultralytics COCO model
+  conf: 0.35
+
+distance:
+  region_frac: 0.5           # central 50% of the box (per side) for median + reference
+  min_valid_gt: 20           # min valid LiDAR px in region to use a vehicle
+  iou_match: 0.5             # detection coverage threshold
+  bins: [0, 10, 20, 40, 80]  # distance groups (m) for reporting
+  proximity_intervals: [10, 20]   # demo highlighting: <10 red, 10-20 yellow, >=20 green
+
+degradation:
+  brightness_factors: [1.0, 0.7, 0.4, 0.2]
+  blur_sigmas: [0, 1, 2, 4]
+
+device: cuda
+out_dir: outputs

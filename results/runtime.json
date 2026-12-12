@@ -1,0 +1,7 @@
+{
+  "frames": 278.0,
+  "depth_runtime_ms_mean": 54.18139424440099,
+  "depth_runtime_ms_median": 52.73434999980964,
+  "det_runtime_ms_mean": 25.51759496486575,
+  "peak_gpu_mem_mb_max": 2220.45263671875
+}
